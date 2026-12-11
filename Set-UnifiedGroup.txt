@@ -1,0 +1,17 @@
+
+Some handy switches to use with Unified Groups
+
+Set-UnifiedGroup -Identity "<group name>" -HiddenFromAddressListsEnabled: $false / $true
+
+Set-UnifiedGroup -Identity "<group name>" -HiddenFromExchangeClientsEnabled: $false / $true
+
+Set-UnifiedGroup -Identity "<group name>" -CalendarMemberReadOnly: $false / $true
+
+Set-UnifiedGroup -Identity "<group name>" -UnifiedGroupWelcomeMessageEnabled: $false / $true
+
+Set-UnifiedGroup -Identity "<group name>" -AutoSubscribeNewMembers: $false / $true
+
+Set-UnifiedGroup -Identity "<group name>" -SubscriptionEnabled: $false / $true
+
+Set-UnifiedGroup -Identity "<group name>" -AlwaysSubscribeMembersToCalendarEvents: $false / $true
+
