@@ -1,4 +1,0 @@
-
-Download the Exchange Server Health Checker script from here:
-
-https://microsoft.github.io/CSS-Exchange/Diagnostics/HealthChecker/
