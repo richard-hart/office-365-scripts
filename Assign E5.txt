@@ -1,0 +1,14 @@
+
+Connect-MgGraph -Scopes User.ReadWrite.All, Organization.Read.All
+
+$e5Sku = Get-MgSubscribedSku -All | Where SkuPartNumber -eq 'SPE_E5'
+$disabledPlans = $e5Sku.ServicePlans | Where ServicePlanName -in ("RECORDS_MANAGEMENT", "MESH_AVATARS_FOR_TEAMS", "MESH_AVATARS_ADDITIONAL_FOR_TEAMS", "ML_CLASSIFICATION", "INSIDER_RISK_MANAGEMENT", "INFO_GOVERNANCE", "DATA_INVESTIGATIONS", "CUSTOMER_KEY", "COMMUNICATIONS_DLP", "COMMUNICATIONS_COMPLIANCE", "INFORMATION_BARRIERS", "KAIZALA_STANDALONE", "PREMIUM_ENCRYPTION", "MIP_S_CLP2", "PAM_ENTERPRISE", "RMS_S_PREMIUM2", "AAD_PREMIUM_P2", "YAMMER_ENTERPRISE", "LOCKBOX_ENTERPRISE", "ADALLOM_S_O365", "VIVAENGAGE_CORE") | Select -ExpandProperty ServicePlanId
+
+$addLicenses = @(
+    @{
+        SkuId = $e5Sku.SkuId
+        DisabledPlans = $disabledPlans
+    }
+)
+
+Set-MgUserLicense -UserId "john@contoso.com" -AddLicenses $addLicenses -RemoveLicenses @()
