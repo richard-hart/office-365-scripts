@@ -1,0 +1,35 @@
+
+# List all of the currently allowed EWS App ID's:
+
+Get-OrganizationConfig -RetrieveEwsOperationAccessPolicy | Format-List EwsEnabled, EwsAllowedAppIDs
+
+
+# Define the AppID's that you want to add:
+
+$newAppIds = @(
+    "xxx-xxxx-xxxx-xxxx-xxxx-xxxx-xxx",
+	"xxx-xxxx-xxxx-xxxx-xxxx-xxxx-xxx"
+)
+
+
+
+# Read the current list (the switch is required, otherwise nothing is returned):
+
+$current = (Get-OrganizationConfig -RetrieveEwsOperationAccessPolicy).EwsAllowedAppIDs
+
+
+
+# Merge with the existing entries and remove duplicates:
+
+$updated = @(
+    $current -split "," | ForEach-Object { $_.Trim() } | Where-Object { $_ }
+    $newAppIds
+) | Select-Object -Unique
+
+Set-OrganizationConfig -EwsEnabled $true -EwsAllowedAppIDs ($updated -join ",")
+
+
+
+# Check to see if the new AppID's have been added to the list:
+
+Get-OrganizationConfig -RetrieveEwsOperationAccessPolicy | Format-List EwsEnabled, EwsAllowedAppIDs
