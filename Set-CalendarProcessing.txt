@@ -1,0 +1,13 @@
+
+# Some useful calendar processing options
+
+Set-CalendarProcessing -Identity "meetingRoom@contoso.com" -DeleteComments $true -DeleteSubject $false -RemovePrivateProperty $false
+
+Set-CalendarProcessing -Identity "meetingRoom@contoso.com" -ResourceDelegates delegateName
+
+Set-CalendarProcessing -Identity "meetingRoom@contoso.com" -AutomateProcessing AutoAccept -AllRequestInPolicy $false
+
+
+# To ensure that a delegate must always approve the meeting set AllBookInPolicy to False:
+
+Set-CalendarProcessing -Identity "meetingRoom@contoso.com" -AllBookInPolicy $false
