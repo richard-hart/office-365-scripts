@@ -1,0 +1,17 @@
+
+Download the Exchange On-premises Mitigation Tool (EOMT) from here first: https://github.com/microsoft/CSS-Exchange/releases/latest/download/EOMT.ps1
+
+
+Apply a specific mitigation, for example:
+
+Get-ExchangeServer | Where-Object { $_.ServerRole -ne "Edge" } | .\EOMT.ps1 -CVE "CVE-2026-145693"
+
+
+Remove a specific mitigation, for example:
+
+Get-ExchangeServer | .\EOMT.ps1 -RollbackMitigation -CVE "CVE-2026-145693"
+
+
+Run a report:
+
+.\EOMT.ps1 -RunMSERTFullScan -DoNotRemediate -DoNotRunMitigation
