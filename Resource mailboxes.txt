@@ -1,0 +1,25 @@
+
+Run all the following commands from an Exchange Online PowerShell session
+
+# Create a new cloud-only room mailbox
+New-Mailbox -Alias roomMailbox -Name "roomMailbox" -DisplayName "This is a Room Mailbox" -Room
+
+# Set the location details and capacity
+Set-Place -Identity "roomMailbox@contoso.onmicrosoft.com" -City "cityName" -Building "buildingName" -floor 0 -CountryOrRegion "United Kingdom" -Capacity 1
+
+# Get a list of all room lists (room distribution groups)
+Get-DistributionGroup -Filter {RecipientTypeDetails -eq "RoomList"} | Sort DisplayName | Format-Table DisplayName
+
+# Add the room mailbox to the relevant group (room list)
+Add-DistributionGroupMember -Identity 'groupName@contoso.onmicrosoft.com' -Member 'roomMailbox@contoso.onmicrosoft.com'
+
+# Set default calendar permissions
+Set-MailboxFolderPermission -Identity roomMailbox@contoso.onmicrosoft.com:\Calendar -User Default -AccessRights LimitedDetails
+
+# Set default calendar processing options
+Set-CalendarProcessing -Identity "roomMailbox@contoso.onmicrosoft.com" -AddOrganizerToSubject $true -DeleteComments $false -DeleteSubject $false -RemovePrivateProperty $false
+
+# Check that everything looks ok
+Get-DistributionGroupMember -Identity "groupName@contoso.onmicrosoft.com"
+get-place -identity "roomMailbox@contoso.onmicrosoft.com" | fl *
+get-mailbox -identity "roomMailbox@contoso.onmicrosoft.com" | fl *
