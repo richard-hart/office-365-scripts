@@ -1,0 +1,5 @@
+
+# Prevent room booking
+
+Set-CalendarProcessing -Identity "meetingRoom@Contoso.onmicrosoft.com" -AllBookInPolicy $False -AllRequestInPolicy $False
+Set-Mailbox -Identity "meetingRoom@Contoso.onmicrosoft.com" -MailTip "This room is not bookable any more"
