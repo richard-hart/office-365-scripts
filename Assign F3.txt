@@ -1,0 +1,14 @@
+
+Connect-MgGraph -Scopes User.ReadWrite.All, Organization.Read.All
+
+$f3Sku = Get-MgSubscribedSku -All | Where SkuPartNumber -eq 'SPE_F1'
+$disabledPlans = $f3Sku.ServicePlans | Where ServicePlanName -in ("VIVAENGAGE_CORE", "VIVA_LEARNING_SEEDED", "UNIVERSAL_PRINT_01", "KAIZALA_O365_P1", "YAMMER_ENTERPRISE", "SWAY") | Select -ExpandProperty ServicePlanId
+
+$addLicenses = @(
+    @{
+        SkuId = $f3Sku.SkuId
+        DisabledPlans = $disabledPlans
+    }
+)
+
+Set-MgUserLicense -UserId "john@contoso.com" -AddLicenses $addLicenses -RemoveLicenses @()
