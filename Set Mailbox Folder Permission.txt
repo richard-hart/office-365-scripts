@@ -1,0 +1,24 @@
+
+## Add mailbox folder permissions
+
+Add-MailboxFolderPermission -Identity sharedmailbox@contoso.com -User john@contoso.com -AccessRights Editor / PublishingEditor / Owner / Reviewer
+ 
+ForEach($f in (Get-MailboxFolderStatistics sharedmailbox@contoso.com | Where { $_.FolderPath.Contains("/") -eq $True } ) )
+{
+$fname = "sharedmailbox@contoso.com:" + $f.FolderPath.Replace("/","\"); Add-MailboxFolderPermission $fname -User john@contoso.com -AccessRights Editor / PublishingEditor / Owner / Reviewer
+Write-Host $fname
+Start-Sleep -Milliseconds 1000
+}
+
+
+
+## Remove mailbox folder permissions
+
+Remove-MailboxFolderPermission -Identity sharedmailbox@contoso.com -User john@contoso.com
+ 
+ForEach($f in (Get-MailboxFolderStatistics sharedmailbox@contoso.com | Where { $_.FolderPath.Contains("/") -eq $True } ) )
+{
+$fname = "sharedmailbox@contoso.com:" + $f.FolderPath.Replace("/","\"); Remove-MailboxFolderPermission $fname -User john@contoso.com
+Write-Host $fname
+Start-Sleep -Milliseconds 1000
+}
