@@ -1,0 +1,8 @@
+
+
+Get-Mailbox -Filter '(RecipientTypeDetails -eq "EquipmentMailBox")' | Set-CalendarProcessing -AddOrganizerToSubject $true
+
+Get-Mailbox -Filter '(RecipientTypeDetails -eq "RoomMailBox")' | Set-CalendarProcessing -AddOrganizerToSubject $true
+
+
+Set-CalendarProcessing -identity "roomMailbox@contoso.com" -AddOrganizerToSubject $true
