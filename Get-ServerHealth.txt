@@ -1,0 +1,2 @@
+
+Get-ServerHealth EXCHANGESERVER | Where-Object {$_.AlertValue -eq "unHealthy"} |Format-Table HealthSetName,Name,AlertValue -AutoSize
