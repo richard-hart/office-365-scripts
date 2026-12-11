@@ -1,0 +1,30 @@
+
+Recreate Edge Transport Subscription
+
+Check network connectivity between the Hub Transport servers and the Edge Transport Servers by running the following from Powershell on a Hub Transport server: 
+Test-NetConnection -ComputerName EDGESERVER -Port 50636 
+
+
+On a Hub Transport Server, run the EMS as administrator and type the following: 
+Get-EdgeSubscription
+
+Make a note of the Edge Subscriptions
+
+Remove the edge subscription for the Edge Transport Server that you are renewing:
+Remove-EdgeSubscription "subscriptionName"
+
+On the Edge Transport server that you removed in the step above, run the EMS as administrator and type the following: 
+New-EdgeSubscription -FileName C:\Temp\EdgeSubscription.xml - click Y when prompted.
+
+Copy the file C:\Temp\EdgeSubscription.xml to the Hub Transport server in D:\Temp
+
+On the Hub Transport server, run the EMS as administrator and type the following:
+New-EdgeSubscription -FileData ([byte[]]$(Get-Content -Path ""D:\Temp\EdgeSubscription.xml"" -Encoding Byte -ReadCount 0)) -Site "siteName" -CreateInboundSendConnector $false -CreateInternetSendConnector $false 
+
+Delete the D:\Temp\EdgeSubscription.xml file when finished
+
+On the Hub Transport server, run the EMS as administrator and type the following: 
+Test-EdgeSynchronization - confirm that the sync status is showing as "Normal"
+
+On the Hub Transport server, run the EMS as administrator and type the following: 
+Start-EdgeSynchronization - confirm that the sync completes without any errors
