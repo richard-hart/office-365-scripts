@@ -1,0 +1,14 @@
+
+Get-DistributionGroup -Filter {RecipientTypeDetails -eq "RoomList"} | Sort DisplayName | Format-Table DisplayName
+
+New-DistributionGroup -Name 'myroomList' -RoomList
+
+Set-DistributionGroup -identity 'myroomList@Contoso.onmicrosoft.com' -Name "myroomList" -DisplayName "My Room List"
+
+Get-DistributionGroup -identity 'myroomList@Contoso.onmicrosoft.com'
+
+Remove-DistributionGroup -identity 'myroomList@Contoso.onmicrosoft.com'
+
+Get-DistributionGroupMember -Identity 'myroomList@Contoso.onmicrosoft.com'
+
+Add-DistributionGroupMember -Identity 'myroomList@Contoso.onmicrosoft.com' -Member 'meetingRoom@Contoso.onmicrosoft.com'
