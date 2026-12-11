@@ -1,0 +1,7 @@
+
+
+Enable-RemoteMailbox -Identity john@contoso.com -PrimarySMTPAddress john@contoso.com -RemoteRoutingAddress john@contoso.mail.onmicrosoft.com -DisplayName "CONTOSO John" -Alias john.contoso
+
+Set-RemoteMailbox john@contoso.com -EmailAddressPolicyEnabled $true
+
+Set-RemoteMailbox john@contoso.com -Type Shared / Regular
