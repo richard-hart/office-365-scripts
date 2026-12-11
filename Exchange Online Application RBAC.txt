@@ -1,0 +1,19 @@
+
+Exchange Online Application RBAC
+
+
+Connect-ExchangeOnline
+
+New-ServicePrincipal
+    -AppId "ApplicationID"
+    -ObjectId "EnterpriseAppObjectID"
+    -DisplayName "App Name"
+
+New-ManagementScope
+    -Name "Management Scope"
+
+New-ManagementRoleAssignment
+    -Name "R/W Access to a calendar"
+    -Role "Application Calendars.ReadWrite"
+    -App "App Name"
+    -CustomResourceScope "Calendar Access"
