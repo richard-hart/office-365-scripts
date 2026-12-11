@@ -1,0 +1,11 @@
+
+# To disable Direct Send at the Org level, enter the following:
+Set-OrganizationConfig -RejectDirectSend $true
+
+# Check to confirm that Direct Send is disabled:
+Get-OrganizationConfig | Select-Object Identity, RejectDirectSend
+
+
+Run this command from Azure Cloud Shell and it should time out with no email received by the recipient:
+
+Send-MailMessage -SmtpServer exoip-com.mail.protection.outlook.com -From  john@contoso.com -To bill@contoso.com  -Subject “Did it work?” -Body “This is a test of direct send.”
