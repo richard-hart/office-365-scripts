@@ -1,0 +1,132 @@
+
+Connect to Exchange Online Powershell and list all Organization Relationships:
+
+Get-OrganizationRelationship | Format-List Name, DomainNames, Enabled, FreeBusyAccessEnabled, FreeBusyAccessLevel, FreeBusyAccessScope, MailTipsAccessEnabled, MailTipsAccessLevel, MailTipsAccessScope, TargetSharingEpr, TargetAutodiscoverEpr, TargetApplicationUri
+
+Ensure that you disable any that are within scope of this piece of work before proceeding.
+
+Next, check for any Availability Address Space configurations:
+
+Get-AvailabilityAddressSpace | Format-List ForestName, AccessMethod, TargetAutodiscoverEpr, TargetServiceEpr, TargetTenantId
+
+Ensure that you remove any that are within scope of this piece of work before proceeding.
+
+
+
+Connect Microsoft Graph PowerShell SDK with the required scopes:
+
+Connect-MgGraph -Scopes "Policy.Read.All,Policy.ReadWrite.CrossTenantAccess,Policy.ReadWrite.CrossTenantCapability" -ContextScope Process -UseDeviceAuthentication
+
+
+Run the following command to list all policies:
+
+get-MgPolicyCrossTenantAccessPolicyPartner
+
+
+#### Configure your new Microsoft 365 Cross-Tenant Access Policies ####
+
+$partnerId = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+$body = @{
+  tenantId = $partnerId
+  m365CollaborationInbound = @{
+    users = @{
+      accessType = "allowed"
+      targets = @(
+          @{ target = "AllUsers"; targetType = "user" }
+      )
+    }
+  }
+}
+
+New-MgPolicyCrossTenantAccessPolicyPartner -BodyParameter $body
+
+
+
+#### Create Microsoft 365 Cross-Tenant Access Policies for Free/Busy ####
+
+Capability
+crossTenantCalendarAvailabilityBasic - Allows access to Free/Busy with Time information only.
+crossTenantCalendarAvailabilityLimitedDetails - Allows access to Free/Busy with Time, Subject, and Location information.
+
+
+$partnerId = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+$capability = "crossTenantCalendarAvailabilityBasic"
+
+
+If you're using a security group to limit which users the external organization can retrieve Free/Busy information for, run:
+
+$group = @{
+  resourceId = "<groupId>"
+  resourceType = "group"
+}
+
+
+otherwise, run:
+
+$group = @{
+  resourceId = "All"
+  resourceType = "user"
+}
+
+
+$body = @{
+  "@odata.type" = "microsoft.graph.$capability"
+  inboundAccess = @{
+    isAllowed = $true
+    resourceScopes = @{
+      included = @(
+        $group
+      )
+      excluded = @(
+        @{ }
+      )
+    }
+  }
+}
+
+New-MgPolicyCrossTenantAccessPolicyPartnerM365Capability -CrossTenantAccessPolicyConfigurationPartnerTenantId $partnerId -BodyParameter $body
+
+
+
+#### Create Microsoft 365 Cross-Tenant Access Policies for Calendar Sharing ####
+
+Capability:
+CrossTenantCalendarSharingFreeBusySimple	Calendar sharing - time only
+CrossTenantCalendarSharingFreeBusyDetail	Calendar sharing - time, subject, and location
+CrossTenantCalendarSharingFreeBusyReviewer	Calendar sharing - full details	
+
+
+$partnerId = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+$capability = "CrossTenantCalendarSharingFreeBusySimple"
+
+
+If you are using a security group to limit which users Calendar information may be retrieved by the external organization, run:
+
+$group = @{
+  resourceId = "<groupId>"
+  resourceType = "group"
+}
+
+otherwise run,
+
+$group = @{
+  resourceId = "All"
+  resourceType = "group"
+}
+
+$body = @{
+  "@odata.type" = "#microsoft.graph.$capability"
+  inboundAccess = @{
+    isAllowed = $true
+    resourceScopes = @{
+      included = @(
+        $group
+      )
+       excluded = @(
+       @{ }
+      )
+    }
+  }
+}
+
+New-MgPolicyCrossTenantAccessPolicyPartnerM365Capability -CrossTenantAccessPolicyConfigurationPartnerTenantId $partnerId -BodyParameter $body
