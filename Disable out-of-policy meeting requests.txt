@@ -1,0 +1,16 @@
+
+# Disable out-of-policy meeting requests to a resource mailbox:
+
+Get-CalendarProcessing -Identity "meetingRoom@Contoso.onmicrosoft.com" | Set-CalendarProcessing -AllRequestOutOfPolicy $False
+
+
+# Export a .csv file of all Room and Equipment Mailboxes and whether they allow out-of-policy meeting requests:
+
+$rooms = Get-Mailbox -Filter '(RecipientTypeDetails -eq "RoomMailBox")'
+$results = ForEach ($room in $rooms) {Get-CalendarProcessing $room.name | Select Identity,DisplayName,AllRequestOutOfPolicy}
+$results | Export-Csv c:\temp\RoomExport.csv
+
+
+$rooms = Get-Mailbox -Filter '(RecipientTypeDetails -eq "EquipmentMailBox")'
+$results = ForEach ($room in $rooms) {Get-CalendarProcessing $room.name | Select Identity,DisplayName,AllRequestOutOfPolicy}
+$results | Export-Csv c:\temp\EquipmentRoomExport.csv
