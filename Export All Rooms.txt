@@ -1,0 +1,12 @@
+
+
+
+$rooms = Get-Mailbox -Filter '(RecipientTypeDetails -eq "RoomMailBox")'
+$results = ForEach ($room in $rooms) {Get-Place $room.name | Select Identity,DisplayName,Type,Street,City,State,PostalCode,CountryOrRegion,GeoCoordinates,IsManaged,ResourceDelegates,Phone,Capacity,Building,Label,MTREnabled,AudioDeviceName,VideoDeviceName,DisplayDeviceName,IsWheelChairAccessible,Floor,Tags,Localities}
+$results | Export-Csv c:\temp\RoomExport.csv
+
+
+
+$rooms = Get-Mailbox -Filter '(RecipientTypeDetails -eq "EquipmentMailBox")'
+$results = ForEach ($room in $rooms) {Get-Mailbox $room.name | Select PrimarySmtpAddress,DisplayName,ResourceType}
+$results | Export-Csv c:\temp\EquipmentRoomExport.csv
