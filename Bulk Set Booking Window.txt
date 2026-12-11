@@ -1,0 +1,8 @@
+
+$rooms = Get-Content .\rooms.txt
+
+foreach ($room in $rooms) {
+
+Get-MailBox $room | Set-CalendarProcessing -BookingWindowInDays 365 -MaximumDurationInMinutes 7200
+
+}
