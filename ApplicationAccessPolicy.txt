@@ -1,0 +1,7 @@
+
+Get-ApplicationAccessPolicy
+
+New-ApplicationAccessPolicy -AccessRight RestrictAccess -AppId "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" -PolicyScopeGroupId "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" -Description "Restrict application to send ONLY from the mailboxes in this group"
+
+Test-ApplicationAccessPolicy -AppId "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" -Identity "mailbox@contoso.com"
+
